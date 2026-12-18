@@ -1,0 +1,97 @@
+{
+ "version": 2,
+ "date": "2026-12-18",
+ "format": "meshoptimizer",
+ "couches": {
+  "skin": {
+   "files": [
+    {
+     "file": "skin-1.mo",
+     "bytes": 409792,
+     "sha256": "e1927e205c8c27a06bd576dde371681a3373bb95048b6adf2bb628602fcdec55"
+    }
+   ],
+   "bytes": 409792
+  },
+  "muscles": {
+   "files": [
+    {
+     "file": "muscles-1.mo",
+     "bytes": 3189984,
+     "sha256": "c2353f1b1520c8ca2e0db6d2d7a10c347b1039e52f5214f76fc9bc5de7d0e48d"
+    },
+    {
+     "file": "muscles-2.mo",
+     "bytes": 2970971,
+     "sha256": "c84b2904cb56d71f99a8eef5c0c6116b13b10bafd59a864c46102ee131cfdd02"
+    }
+   ],
+   "bytes": 6160955
+  },
+  "skeleton": {
+   "files": [
+    {
+     "file": "skeleton-1.mo",
+     "bytes": 1717572,
+     "sha256": "67ce8228bd5160638598d266e16b5c456ec96bc35bd91d9625bb127d00e28d43"
+    }
+   ],
+   "bytes": 1717572
+  },
+  "organs": {
+   "files": [
+    {
+     "file": "organs-1.mo",
+     "bytes": 2101617,
+     "sha256": "9dcbfc08315cf64b228e18d9027075e1b1c861f5ff7fa12a920d9c79c9b9decd"
+    }
+   ],
+   "bytes": 2101617
+  },
+  "nerves": {
+   "files": [
+    {
+     "file": "nerves-1.mo",
+     "bytes": 2583756,
+     "sha256": "02bce9788224de0e01c20235b45da7a7cf3d16a177765215ff69bc548db6beab"
+    },
+    {
+     "file": "nerves-2.mo",
+     "bytes": 1244403,
+     "sha256": "09b46da09bca8fdfe7051b6f1d5f863c9e063122e09013dea6240be6615a6816"
+    }
+   ],
+   "bytes": 3828159
+  },
+  "arteries": {
+   "files": [
+    {
+     "file": "arteries-1.mo",
+     "bytes": 2542737,
+     "sha256": "aaf4ec9d9377cd6c00758892ebe1b3d533369ca7f9da7ababea6461a82e94f30"
+    },
+    {
+     "file": "arteries-2.mo",
+     "bytes": 2429662,
+     "sha256": "2fd35a9d15e60e37dc38dc7202a49bf690479b53a95376733107b476d854fb24"
+    }
+   ],
+   "bytes": 4972399
+  },
+  "veins": {
+   "files": [
+    {
+     "file": "veins-1.mo",
+     "bytes": 2636324,
+     "sha256": "a1a2573c89470cb50dd8730a39866915323f9697ffe85738108bf0bb9b067135"
+    },
+    {
+     "file": "veins-2.mo",
+     "bytes": 200935,
+     "sha256": "10a63f3fe021e89661f787332ce98c962d7af019b1025db724c942fd640d9366"
+    }
+   ],
+   "bytes": 2837259
+  }
+ }
+}

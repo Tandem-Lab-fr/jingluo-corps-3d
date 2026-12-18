@@ -5,7 +5,7 @@ Dépôt **public** : le corps 3D de l'appli Jingluo, sous CC BY-SA 4.0. Le code 
 ## Règle absolue
 
 **Aucun fichier venant de `prototype/scripts/` de Jingluo, ni `points.json`, ni aucune fiche, ni aucun autre fichier de l'appli.**
-Ce dépôt ne contient que : `source/*.glb`, `couches/*.json` (dont `manifest.json`), `LICENSE`, `README.md`, ce `CLAUDE.md`, `.gitignore`.
+Ce dépôt ne contient que : `source/*.glb`, `couches/*.json` (dont `manifest.json`), `couches/*.mo` (et `manifest-mo.json`), `LICENSE`, `README.md`, ce `CLAUDE.md`, `.gitignore`.
 
 ## Comment il est rempli
 

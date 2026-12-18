@@ -11,8 +11,10 @@ ni les points d'acupuncture, ni les textes, ni le code de l'appli.
 - `source/` : le corps retouché au format glTF binaire (`.glb`), un fichier par couche : `peau`, `muscles`, `squelette`,
   `organes`, `nerfs`, `arteres`, `veines`. Un objet par organe ou par pièce, avec son nom anatomique (en anglais, comme dans Z-Anatomy).
   Coordonnées en mètres. S'ouvre dans Blender (File > Import > glTF 2.0) ou tout lecteur glTF.
-- `couches/` : les mêmes couches, au format que l'appli télécharge (`*-N.json`), et `manifest.json` :
+- `couches/` : les mêmes couches, au format que l'appli télécharge, et leur manifeste :
   numéro de version du corps, et pour chaque couche la liste des fichiers, leur taille et leur somme de contrôle SHA-256.
+  - `*-N.mo` et `manifest-mo.json` (depuis la version 2) : compressés avec meshoptimizer, quatre à cinq fois plus légers ;
+  - `*-N.json` et `manifest.json` : le format d'avant, gardé pour les anciennes versions de l'appli.
 
 ### Format des fichiers `couches/*.json`
 
@@ -21,6 +23,16 @@ ni les points d'acupuncture, ni les textes, ni le code de l'appli.
 - `col` : un indice de couleur (`uint8`) par sommet ;
 - `idx` : 3 × `uint16` par triangle ;
 - `tag` (facultatif) : `"intime"` pour les organes génitaux externes, rangés à part.
+
+### Format des fichiers `couches/*.mo`
+
+Les mêmes morceaux, encodés avec [meshoptimizer](https://github.com/zeux/meshoptimizer) (licence MIT) :
+- `JGMO`, un octet de version (1), la longueur de l'en-tête (4 octets, petit-boutiste), l'en-tête en JSON, puis les blocs ;
+- en-tête : `{"chunks": [{nv, nt, tag, v: [début, longueur], i: [début, longueur], seq}]}`, positions comptées depuis la fin de l'en-tête ;
+- `v` : sommets (`decodeVertexBuffer`, 8 octets par sommet : x, y, z en `uint16`, l'indice de couleur, puis 0) ;
+- `i` : triangles (`decodeIndexBuffer`, ou `decodeIndexSequence` si `seq` est vrai), en `uint16`.
+
+Sauf la peau, les sommets et les triangles sont rangés dans un autre ordre que dans les `.json` : ce sont les mêmes triangles.
 
 ## Crédits
 
@@ -38,6 +50,11 @@ D'après le document de licence de Z-Anatomy (« Z-LICENSE », Gauthier Kervyn) 
   - « White matter » : University of Washington, aucune licence indiquée. **Retiré** de ce corps.
   - « Anatomy of the Inner Ear » : University of Dundee School of Medicine, CC BY-NC-SA 4.0 (non commercial). **Retiré** de ce corps.
   - « Kidney » : Lissie Cowley, CC BY-NC 4.0 (non commercial). **Retiré** de ce corps, remplacé par le rein de BodyParts3D.
+
+## Versions
+
+- **2** (18 décembre 2026) : le même corps, ajouté au format `.mo`.
+- **1** (12 octobre 2026) : première publication.
 
 ## Ce qui a été changé par rapport à Z-Anatomy
 
